@@ -22,3 +22,11 @@ jobs:
           python scripts/check.py
           node --check docs/catalog.js
           node --check docs/lab.js
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Exercise the catalog and all lab decisions in Chromium
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium --only-shell
+          npm test

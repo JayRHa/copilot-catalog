@@ -1,0 +1,2 @@
+# GitHub Pages serves the application from docs/.
+docs/*.js linguist-documentation=false linguist-detectable=true

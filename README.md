@@ -55,6 +55,16 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Open [the local catalog](http://127.0.0.1:8000/). Press **/** to search. Select the bookmark on a card to save it in this browser. Open a card to copy an example or a direct link. Search terms stay in the page. Shared links point to an entry, the GitHub selection or a single case. They contain no answers.
 
+### Browser checks
+
+Use Node.js 24 and Python 3.12 for the optional test suite. The tests serve the static files on the loopback interface and use a temporary Chromium profile.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium --only-shell
+npm test
+```
+
 ## Evaluate your own agent
 
 Use [cases.json](docs/cases.json) to build a repeatable comparison. Give the agent only `context` and `question`. Keep the model and settings fixed and repeat once with the relevant skill. For each run, check the answer against `rubric` and record the reason for any miss. The `correct` field is the zero-based index of the stronger written choice. It does not grade free text.

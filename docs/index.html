@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore 77 Copilot skills, plugins, agents, MCP servers, tools and bots. Compare a prompt before and after, try a sample, or download a package for your host.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'; frame-src 'none'">
+<meta property="og:title" content="Copilot Catalog by Jannik Reinhard">
+<meta property="og:description" content="Find the right skill, plugin, bot or MCP server. Try a fictional case and compare the expected result.">
+<meta property="og:image" content="https://jayrha.github.io/copilot-catalog/preview.png">
+<title>Copilot Catalog · Jannik Reinhard</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<script defer src="catalog.js"></script>
+</head>
+<body>
+<a href="#browse" class="skip">Skip to catalog</a>
+<header><nav class="wrap"><a class="brand" href="./"><img width="34" height="34" src="mark.svg" alt="">Copilot Catalog</a><a href="https://github.com/JayRHa" class="author">by Jannik Reinhard</a><a class="right" href="https://github.com/JayRHa/copilot-catalog">GitHub ↗</a></nav></header>
+<main class="wrap">
+<section class="hero">
+<div class="intro">
+<p class="kicker"><i></i> Independent resource library</p>
+<h1>What will you build<br>with Copilot?</h1>
+<p>Find a skill, test a prompt or connect a tool. Start with a fictional example before bringing in work data.</p>
+<div class="buttons"><a class="btn main" href="#browse">Explore the catalog ↓</a><button type="button" class="btn" id="start">Try the 365 skill</button></div>
+</div>
+<aside aria-label="Featured extension">
+<div class="line"><img src="optimizer.png" width="32" height="32" alt=""><b>Prompt Optimizer</b><span class="tag">Chrome + Edge</span></div>
+<div class="screen"><img src="work-filled.webp" alt="Draft Windows update request in Copilot Cowork" id="shot" width="802" height="354"></div>
+<div class="line demo"><button id="switch" aria-pressed="false">See the rewrite →</button><a href="https://jayrha.github.io/copilot-prompt-optimizer/">Install guide ↗</a></div>
+<small>Recorded example · Requires your own Foundry deployment</small>
+</aside>
+</section>
+<section id="browse">
+<div class="line title"><h2>Explore <span id="amount" aria-live="polite"></span></h2><button class="btn" id="saved" aria-pressed="false">Saved (0)</button></div>
+<div class="controls">
+<label class="search"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Search catalog" placeholder="Search Outlook, Intune, prompt, MCP…" maxlength="120"><kbd>/</kbd></label>
+<select id="host" aria-label="Filter by platform"><option value="">All platforms</option></select>
+<select id="sort" aria-label="Sort"><option>Featured</option><option>A–Z</option></select>
+</div>
+<div class="pills" id="types" role="group" aria-label="Filter by type"></div>
+<div class="grid" id="grid"><p>Loading the catalog…</p></div>
+<div class="line paging"><button id="prev" class="btn">← Previous</button><span id="page"></span><button id="next" class="btn">Next →</button></div>
+</section>
+</main>
+<footer class="wrap">Curated by <a href="https://jannikreinhard.com/">Jannik Reinhard</a> · Independent community project · <a href="https://github.com/JayRHa/copilot-catalog#how-to-contribute">Suggest a resource</a> · <a href="catalog.json">Get the JSON</a><p>Saved items stay in this browser. Check publisher permissions and costs before installing. External projects are linked for reference.</p></footer>
+<dialog id="detail" aria-labelledby="name">
+<div class="line"><span class="kicker" id="kind"></span><button id="close" aria-label="Close details">×</button></div>
+<h2 id="name"></h2><p id="summary"></p><div id="body"></div>
+<div class="buttons"><a class="btn main" id="source">Open source ↗</a><a class="btn" id="download" href="#">Download ZIP ↓</a><button class="btn" id="link">Copy link</button></div>
+<small id="context"></small></dialog>
+<div id="toast" role="status"></div>
+</body></html>

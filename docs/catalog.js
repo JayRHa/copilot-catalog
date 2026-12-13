@@ -68,14 +68,19 @@ function card(item) {
     title.append(button(item.title, () => openItem(item)));
     const meta = node('div', undefined, 'line meta');
     meta.append(node('b', item.host), node('span', '· ' + item.mode), node('strong','→'));
-    el.append(top, title, node('p', item.summary), meta);
+    el.append(top, title, node('p', item.summary));
+    if (item.stars) el.append(node('div', '★ ' + item.stars.toLocaleString('en-US') + ' on GitHub · Dec 2026', 'stars'));
+    el.append(meta);
     return el;
 }
 function render(reset = false) {
     if (reset) page = 1;
+    if (sort.selectedIndex !== 2 && location.hash === '#picks') history.replaceState(null, '', location.pathname + location.search);
     updateSaved();
     const words = query.value.trim().toLowerCase().split(/\s+/);
-    const base = items.filter(x => (!savedOnly || ids.has(x.id)) && (!host.value || host.value === x.host)
+    const picks = sort.selectedIndex === 2;
+    get('method').hidden = !picks;
+    const base = items.filter(x => (!picks || x.stars) && (!savedOnly || ids.has(x.id)) && (!host.value || host.value === x.host)
         && words.every(w => x.index.includes(w)));
     get('types').replaceChildren(...['', ...Object.keys(types)].map(t => {
         const selected = t === type;
@@ -90,6 +95,7 @@ function render(reset = false) {
     }));
     const rows = base.filter(x => !type || x.kind === type);
     if (sort.selectedIndex === 1) rows.sort((a,b) => a.title.localeCompare(b.title));
+    if (picks) rows.sort((a,b) => b.stars - a.stars);
     const pages = Math.ceil(rows.length / perPage);
     page = Math.max(1, Math.min(page, pages));
     get('amount').textContent = rows.length + ' ' + (rows.length === 1 ? 'resource' : 'resources');
@@ -134,9 +140,13 @@ function openItem(item) {
     sample('Try this example', item.prompt, 'Copy prompt');
     sample('Command', item.command, 'Copy command');
     sample(item.kind === 'Skill' && item.prompt ? 'Expected result' : 'Before you start', item.expected);
+    if (item.stars) {
+        sample('Why it made the list', item.take);
+        sample('GitHub snapshot', item.stars.toLocaleString('en-US') + ' stars on ' + item.reviewed + '. Review the publisher, host and license before use.');
+    }
     const source = get('source');
     source.href = item.url;
-    source.textContent = item.kind === 'Extension' ? 'See install guide ↗' : item.download ? 'View instructions ↗' : 'Open resource ↗';
+    source.textContent = item.id === 'decision-lab' ? 'Start the lab →' : item.kind === 'Extension' ? 'See install guide ↗' : item.download ? 'View instructions ↗' : 'Open resource ↗';
     const download = get('download');
     download.hidden = !item.download;
     download.href = item.download || item.url;
@@ -147,15 +157,28 @@ function openItem(item) {
     if (location.hash !== '#item-' + item.id) history.replaceState(null, '', '#item-' + item.id);
     if (!dialog.open) dialog.showModal();
 }
+function browsePicks() {
+    type = query.value = host.value = '';
+    savedOnly = false;
+    sort.selectedIndex = 2;
+    render(true);
+    get('browse').scrollIntoView();
+}
 function fromLink() {
+    if (location.hash === '#picks') browsePicks();
     const item = items.find(x => '#item-' + x.id === location.hash);
     if (item) openItem(item);
     else if (dialog.open) dialog.close();
 }
+get('picks').onclick = e => {
+    e.preventDefault();
+    browsePicks();
+    history.replaceState(null, '', '#picks');
+};
 get('link').onclick = e => copy(e.currentTarget, location.href);
 get('close').onclick = () => dialog.close();
 dialog.onclose = () => {
-    if (location.hash.startsWith('#item-')) history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash.startsWith('#item-')) history.replaceState(null, '', location.pathname + location.search + (sort.selectedIndex === 2 ? '#picks' : ''));
 };
 window.addEventListener('hashchange', fromLink);
 get('switch').onclick = () => {
@@ -187,6 +210,7 @@ fetch('./catalog.json').then(response => {
     for (const id of ids) if (!items.some(x => x.id === id)) ids.delete(id);
     for (const name of [...new Set(items.map(x => x.host))].sort()) host.add(new Option(name,name));
     get('start').onclick = () => openItem(items.find(x => x.id === 'microsoft-365-agent'));
+    if (location.hash === '#picks') sort.selectedIndex = 2;
     render();
     fromLink();
 }).catch(() => {

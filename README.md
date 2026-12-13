@@ -18,9 +18,19 @@
 
 ## Overview
 
-[Explore 77 resources](https://jayrha.github.io/copilot-catalog/) for Microsoft 365 Copilot, Copilot Cowork, GitHub Copilot and local development. Search by task, narrow the list by platform and share a link to a single example.
+[Explore 100 resources](https://jayrha.github.io/copilot-catalog/) for Microsoft 365 Copilot, Copilot Cowork, GitHub Copilot and local development. Search by task, narrow the list by platform and share a link to a single example.
 
 [![Copilot Catalog showing the prompt comparison, platform filters and featured tools](docs/preview.png)](https://jayrha.github.io/copilot-catalog/)
+
+## Would you open the next Intune ring?
+
+75 devices succeeded, three failed and two never reported. The team needs 95% of the entire pilot. One answer says 96.15%. Another says 93.75%. **[Which would you trust?](https://jayrha.github.io/copilot-catalog/lab.html#intune-pilot-gate)**
+
+The [Copilot Decision Lab](https://jayrha.github.io/copilot-catalog/lab.html) pairs each of 15 original cases with a Microsoft 365 skill. Copy a prompt before choosing, ask your agent and compare its answer with the evidence. The score reflects your own choices. Try the [prompt rewrite case](https://jayrha.github.io/copilot-catalog/lab.html#copilot-prompt-lab) with [my browser extension](https://jayrha.github.io/copilot-prompt-optimizer/).
+
+[![A fictional pilot rollout with two possible decisions](docs/lab.png)](https://jayrha.github.io/copilot-catalog/lab.html)
+
+[Browse 26 GitHub picks by stars](https://jayrha.github.io/copilot-catalog/#picks) · [Research notes and sources](RESEARCH.md) · [Download all cases as JSON](docs/cases.json)
 
 ## Quickstart
 
@@ -43,7 +53,11 @@ python3 scripts/check.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the local catalog](http://127.0.0.1:8000/). Press **/** to search. Select the bookmark on a card to save it in this browser. Open a card to copy an example or a direct link. Search terms stay in the page. A shared link includes only the selected entry ID.
+Open [the local catalog](http://127.0.0.1:8000/). Press **/** to search. Select the bookmark on a card to save it in this browser. Open a card to copy an example or a direct link. Search terms stay in the page. Shared links point to an entry, the GitHub selection or a single case. They contain no answers.
+
+## Evaluate your own agent
+
+Use [cases.json](docs/cases.json) to build a repeatable comparison. Give the agent only `context` and `question`. Keep the model and settings fixed and repeat once with the relevant skill. For each run, check the answer against `rubric` and record the reason for any miss. The `correct` field is the zero-based index of the stronger written choice. It does not grade free text.
 
 ## How to contribute
 

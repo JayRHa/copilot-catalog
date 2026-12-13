@@ -21,3 +21,4 @@ jobs:
         run: |
           python scripts/check.py
           node --check docs/catalog.js
+          node --check docs/lab.js

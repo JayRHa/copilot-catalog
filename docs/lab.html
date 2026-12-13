@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try 15 Microsoft 365 decisions from Intune rollouts to Copilot prompts. Get the evidence and a matching agent skill.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'; frame-src 'none'">
+<meta property="og:title" content="Copilot Decision Lab · Which answer would you trust?">
+<meta property="og:description" content="15 Microsoft 365 cases. Two plausible answers each. Can you spot the one the evidence supports?">
+<meta property="og:image" content="https://jayrha.github.io/copilot-catalog/lab.png">
+<title>Copilot Decision Lab · Jannik Reinhard</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="./"><img width="34" height="34" src="mark.svg" alt="">Copilot Catalog</a><a class="author" href="https://github.com/JayRHa">by Jannik Reinhard</a><a class="right" href="./#browse">Browse ↗</a></nav></header>
+<main class="wrap">
+<div class="mast"><div><p class="kicker"><i></i> Copilot Decision Lab</p>
+<h1>Which answer would you trust?</h1>
+<p>Pick the better answer for each fictional case. Check the evidence, then try the prompt with your own agent.</p></div>
+<div class="actions"><button id="restart" hidden>Start over</button><button class="btn" id="share" disabled>Copy case link</button></div></div>
+<p id="status" role="status">Loading cases…</p>
+<div id="board" hidden>
+<section class="task">
+<div class="question">
+<div class="line"><strong id="topic"></strong><span id="counter"></span></div>
+<h2 tabindex="-1" id="title"></h2>
+<p id="evidence"></p><p id="ask"></p>
+<button id="copy">Copy prompt</button>
+</div>
+<div id="answers" role="group" aria-labelledby="title"></div>
+<div id="feedback" tabindex="-1" hidden>
+<h3 id="verdict"></h3><p id="why"></p><p><b>Check your agent</b> <span id="rubric"></span></p>
+<div class="buttons"><button class="btn main" id="next">Next case →</button><a id="skill" class="btn">Get this skill ↗</a><a id="rewrite" href="https://jayrha.github.io/copilot-prompt-optimizer/">Try Prompt Optimizer ↗</a></div>
+</div>
+</section>
+<section class="rail" aria-label="All cases">
+<div class="line"><h2>Casebook</h2><strong id="progress"></strong></div>
+<div id="cases"></div>
+<p>Answers stay in this tab until you reload. Links open a fresh case.</p>
+</section>
+</div>
+<section id="result" hidden><p class="kicker">Your review</p><h2 tabindex="-1" id="score"></h2><p id="recap"></p><div id="review"></div>
+<div class="buttons"><button class="btn main" id="challenge">Copy challenge</button><a class="btn" href="cases.json" download>Get all 15 cases ↓</a><a class="btn" href="https://jayrha.github.io/copilot-prompt-optimizer/">Try Prompt Optimizer ↗</a></div></section>
+</main>
+<footer class="wrap"><b>Want to test a real agent?</b> Copy the prompt before you choose. Ask your agent, then compare its response with the check shown after your pick. <a href="cases.json" download>Download the JSON</a> · <a href="https://github.com/JayRHa/copilot-catalog/blob/main/RESEARCH.md">Behind the lab</a>
+<p>Written examples by Jannik Reinhard · Independent community project · No model calls, sign-in or tenant connection. The score reflects your choices only.</p></footer>
+</body></html>

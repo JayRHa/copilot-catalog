@@ -91,3 +91,11 @@ dialog small{display:block;margin-top:16px;overflow-wrap:anywhere}
 @media(max-width:900px){.hero{gap:25px}aside{padding:16px}.tag{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro>p:not(.kicker){font-size:16px}.buttons{gap:7px}.btn{padding-inline:13px}}
 @media(max-width:740px){.hero{grid-template-columns:1fr;padding:32px 0}.author{display:none}nav{height:63px}.brand{font-size:18px}h1{font-size:clamp(37px,9vw,54px);margin:14px 0 17px}.intro>p:not(.kicker){margin-bottom:20px}.controls{flex-wrap:wrap;gap:8px}.search{flex-basis:100%}select{flex:1;min-width:0;font-size:13px;padding:8px;height:42px}.pills{gap:2px}.pills button{font-size:13px;padding:7px 9px}.pills span{margin-left:4px}aside b{font-size:16px}aside small{font-size:11px}.tag{display:block;font-size:9px}dialog{padding:20px}}
 @media(max-width:550px){.grid{grid-template-columns:1fr;gap:12px}article{padding:17px}article h3{margin:12px 0 5px}article p{margin-bottom:15px}.demo{font-size:13px}.paging .btn{font-size:13px}.kicker{font-size:10px}.buttons .btn{font-size:13px}.tag{display:none}}
+.discover{display:flex;align-items:center;gap:12px;padding:18px 22px;background:#eeeaf9;border-radius:16px;margin:0 0 28px}
+.discover>div{margin-right:auto;min-width:0}
+.discover p,#method{font-size:14px;color:#56516c}
+.discover a{flex-shrink:0}
+#method{padding:10px 14px;background:#eeebf9;border-radius:10px;margin-bottom:15px}
+.stars{font-size:13px;font-weight:600;color:#68531a;margin:-8px 0 14px}
+@media(max-width:900px){.discover{flex-wrap:wrap;gap:10px}.discover>div{width:100%}.discover p{margin-top:5px}}
+@media(max-width:550px){.discover{padding:14px}.discover a{font-size:13px;padding:8px 10px}}

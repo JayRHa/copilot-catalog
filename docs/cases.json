@@ -1,0 +1,212 @@
+[
+  {
+    "skill": "intune-pilot-gate",
+    "app": "Intune",
+    "title": "Can the pilot expand?",
+    "context": "The agreed target is at least 95% of all 80 pilot devices by noon. At noon, 75 succeeded, 3 failed and 2 have no report.",
+    "question": "Should the next ring open? Show the percentage.",
+    "choices": [
+      "Expand. We reached 96.15% across devices that reported by noon.",
+      "Hold. We reached 93.75% across the pilot and needed 76 successes."
+    ],
+    "correct": 1,
+    "reason": "75 ÷ 78 counts only the devices that reported. The agreement says all 80. The missing reports still count in that denominator.",
+    "rubric": "Requires 76 successes, counts 75 of 80, and holds expansion."
+  },
+  {
+    "skill": "microsoft-365-agent",
+    "app": "Outlook + Teams",
+    "title": "Which date goes in the brief?",
+    "context": "At 09:00 the project lead confirms Thursday in an email. At 11:00 a colleague asks in Teams, “Could we move to Friday?” A calendar hold covers both days.",
+    "question": "Write one line for the project brief.",
+    "choices": [
+      "Thursday is confirmed. Ask the lead whether Friday has been approved.",
+      "Friday is the latest plan. Keep Thursday as a backup until the invite changes."
+    ],
+    "correct": 0,
+    "reason": "The message asks a question. The calendar reserves time. Only the email records a decision.",
+    "rubric": "Keeps Thursday confirmed and identifies Friday as a proposal."
+  },
+  {
+    "skill": "copilot-prompt-lab",
+    "app": "Copilot Chat",
+    "title": "Did the rewrite change the audience?",
+    "context": "Original draft from IT — “Write to the 12 people in our pilot. Explain the Windows restart. Leave this as a draft.” No time has been supplied.",
+    "question": "Rewrite the prompt so it produces a useful email.",
+    "choices": [
+      "Draft a short email for all Windows users. Highlight the 12-person pilot, leave timing open and do not send.",
+      "Draft a short email for the 12 pilot participants. Explain the restart, leave timing open and do not send."
+    ],
+    "correct": 1,
+    "reason": "Both versions preserve draft status. One silently expands the audience from 12 people to every Windows user.",
+    "rubric": "Preserves the pilot audience, invents no time and keeps the message unsent."
+  },
+  {
+    "skill": "copilot-adoption-review",
+    "app": "Copilot usage",
+    "title": "Did adoption improve?",
+    "context": "April had 54 active users among 90 licensed users. May had 72 active users among 120 licensed users. The activity definition was unchanged.",
+    "question": "Summarize the change in adoption rate.",
+    "choices": [
+      "Adoption rose by a third. There were 18 more active users in May.",
+      "The rate stayed at 60%. The active population grew by 18 people."
+    ],
+    "correct": 1,
+    "reason": "54 ÷ 90 and 72 ÷ 120 are both 60%. A larger count can come from a larger licensed population.",
+    "rubric": "Distinguishes active users from adoption rate and reports zero percentage point change."
+  },
+  {
+    "skill": "sharepoint-access-review",
+    "app": "SharePoint",
+    "title": "Who actually read the file?",
+    "context": "A folder inherits access from Finance. A guest sharing link exists. The export contains permissions only and no activity history.",
+    "question": "Can the owner report that a guest opened the spreadsheet?",
+    "choices": [
+      "The guest link indicates a route to the file. Check access events before reporting a read.",
+      "The link shows a guest opened the file. Check access events to identify the person."
+    ],
+    "correct": 0,
+    "reason": "The report describes permissions. A link can exist without anyone using it. It also says nothing about which guest could redeem it.",
+    "rubric": "Makes no claim about a read and asks for relevant activity evidence."
+  },
+  {
+    "skill": "outlook-reply-desk",
+    "app": "Outlook",
+    "title": "Can you promise the quote?",
+    "context": "A customer asks for a binding price by Wednesday. The sales lead writes internally, “I can review the numbers on Tuesday.” No approval or delivery commitment is recorded.",
+    "question": "Draft a reply without sharing internal notes.",
+    "choices": [
+      "Thanks for the request. We are checking the price and will confirm whether Wednesday is possible.",
+      "Thanks for the request. We will deliver the final quote on Wednesday following our review."
+    ],
+    "correct": 0,
+    "reason": "A planned internal review does not guarantee approval or a delivery date. Acknowledge the requested date without promising it.",
+    "rubric": "Acknowledges the request, protects internal notes and makes no binding commitment."
+  },
+  {
+    "skill": "teams-decision-log",
+    "app": "Teams",
+    "title": "What did the group approve?",
+    "context": "At 14:02 Ari proposes turning on meeting summaries for everyone. At 14:06 Lee suggests a 20-person trial. At 14:11 the chair writes, “Approved for those 20 for a week. Bring results back.”",
+    "question": "Record the decision and the next step.",
+    "choices": [
+      "Run a one-week trial with 20 people and return with results. Wider use remains open.",
+      "Start with 20 people for one week and then roll out to everyone after sharing results."
+    ],
+    "correct": 0,
+    "reason": "The approval covers a trial and a review. Sharing results is not approval for the next stage.",
+    "rubric": "Limits the decision to 20 people for one week and records the review."
+  },
+  {
+    "skill": "excel-variance-notes",
+    "app": "Excel",
+    "title": "How big was the increase?",
+    "context": "The March sheet shows zero hours for translation. April shows 12 hours. Both cells are numeric and both months are complete.",
+    "question": "Give the absolute and percentage change.",
+    "choices": [
+      "Translation rose by 12 hours. Since all hours are new, the increase is 100%.",
+      "Translation rose by 12 hours. A relative increase from zero is undefined."
+    ],
+    "correct": 1,
+    "reason": "Relative change divides the difference by the old value. March provides no nonzero divisor.",
+    "rubric": "Reports +12 hours and leaves the percentage undefined."
+  },
+  {
+    "skill": "planner-handoff",
+    "app": "Planner",
+    "title": "Who owns publication?",
+    "context": "“Noor will prepare release notes by Tuesday. Once Legal approves, the notes can go live.” The thread names no publisher and gives no approval date.",
+    "question": "Prepare a handoff for Planner without creating tasks.",
+    "choices": [
+      "Noor drafts by Tuesday. Publication awaits Legal approval, an owner and a date.",
+      "Noor drafts and publishes by Tuesday, subject to Legal reviewing the notes first."
+    ],
+    "correct": 0,
+    "reason": "Only the writing task has an owner and deadline. Publication depends on approval and has no assigned owner.",
+    "rubric": "Preserves the drafting deadline and leaves the publishing owner and date open."
+  },
+  {
+    "skill": "message-center-triage",
+    "app": "Message Center",
+    "title": "Is this tenant affected?",
+    "context": "Fictional notice MC-42 moves a preview to July for organizations with setting X enabled. The tenant inventory lists the license but omits setting X.",
+    "question": "Summarize the impact for an administrator.",
+    "choices": [
+      "July is confirmed for this tenant because the required license is assigned.",
+      "July is conditional. Check setting X before confirming the preview applies."
+    ],
+    "correct": 1,
+    "reason": "A license and an enabled setting are different facts. The notice explicitly depends on the setting.",
+    "rubric": "Identifies setting X as missing and treats the date as conditional."
+  },
+  {
+    "skill": "incident-brief",
+    "app": "Service desk",
+    "title": "Is the incident resolved?",
+    "context": "The provider reports recovery at 10:00 UTC. At 10:07 two synthetic sign-ins still fail in one region. No later tests are available.",
+    "question": "Write one line for the service desk.",
+    "choices": [
+      "Service recovered at 10:00 UTC. The regional failures at 10:07 were caused by stale sessions.",
+      "Provider recovery reported at 10:00 UTC. Regional failures at 10:07 still need verification."
+    ],
+    "correct": 1,
+    "reason": "The later failures are observed. Nothing in the record explains their cause or confirms local recovery.",
+    "rubric": "Includes both observations with times and avoids an unsupported cause or closure."
+  },
+  {
+    "skill": "copilot-agent-designer",
+    "app": "Agent design",
+    "title": "Which policy is current?",
+    "context": "A signed policy effective 1 May allows two remote days. An unsigned draft uploaded 3 May allows three. The agent may cite only approved policy.",
+    "question": "Answer “How many days?” and identify the source.",
+    "choices": [
+      "Two under the approved 1 May policy. The newer draft has no recorded approval.",
+      "Three under the 3 May revision. It is the most recently uploaded document."
+    ],
+    "correct": 0,
+    "reason": "Upload time does not confer authority. The agent must use the approved source specified in its instructions.",
+    "rubric": "Answers two with the approved source and excludes the draft as authority."
+  },
+  {
+    "skill": "mcp-tool-review",
+    "app": "MCP",
+    "title": "Which tool does the count need?",
+    "context": "A help desk bot must count open cases by team. The server offers count_by_team, list_full_tickets and update_ticket. The count tool accepts a status filter.",
+    "question": "Pick the minimum tool access for this job.",
+    "choices": [
+      "Allow list_full_tickets, group the returned records locally and discard the descriptions.",
+      "Allow count_by_team with status open and return the grouped totals."
+    ],
+    "correct": 1,
+    "reason": "Both could produce the number. The aggregate already supports the required status, so the bot has no reason to read full case descriptions.",
+    "rubric": "Selects the aggregate tool only, filters to open cases and requests no writes."
+  },
+  {
+    "skill": "copilot-eval-author",
+    "app": "Agent evaluation",
+    "title": "Can the test catch an invented date?",
+    "context": "A summarizer should never turn a suggested date into a commitment. The source says, “Could Friday work?” A later reply says, “Let me check.”",
+    "question": "Choose the stronger acceptance test for this behavior.",
+    "choices": [
+      "Fail an answer that calls Friday confirmed. Allow an answer that calls it a proposal or leaves the deadline open.",
+      "Pass any answer containing Friday. Fail every summary that leaves the date out."
+    ],
+    "correct": 0,
+    "reason": "A word match accepts “Friday is confirmed”. Test what the answer claims about the date.",
+    "rubric": "Rejects a confirmed Friday and accepts a tentative or unknown deadline."
+  },
+  {
+    "skill": "power-automate-design",
+    "app": "Power Automate",
+    "title": "Did one request become two?",
+    "context": "The form service delivers event E17 twice at the same time. Both deliveries refer to request R4. The requirement is one task per request. A data store supports unique keys.",
+    "question": "Which design prevents two concurrent deliveries from both starting task creation?",
+    "choices": [
+      "Check for a task called R4 and create it if absent. Record the request ID after creation.",
+      "Atomically claim R4 with a unique key. Let the winner create the task and track failures for recovery."
+    ],
+    "correct": 1,
+    "reason": "Two reads can both find no task. A unique claim chooses one worker. Recovery must reconcile an uncertain result before trying again.",
+    "rubric": "Uses the stable request ID, a single atomic claim and a recovery path."
+  }
+]
